@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        line-height: 1.6;
+        color: #1f2937;
+        background-color: #f9fafb;
+        padding: 2rem;
+      }
+
+      article {
+        max-width: 900px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 3rem;
+        border-radius: 0.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      header {
+        border-bottom: 3px solid #2563eb;
+        padding-bottom: 1.5rem;
+        margin-bottom: 2rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #111827;
+        margin-bottom: 0.5rem;
+      }
+
+      .report-meta {
+        font-size: 0.875rem;
+        color: #6b7280;
+      }
+
+      section {
+        margin-bottom: 2.5rem;
+      }
+
+      section > h2 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #1f2937;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      #company-info dl {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+      }
+
+      #company-info dt {
+        font-weight: 600;
+        color: #374151;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      #company-info dd {
+        color: #1f2937;
+        font-size: 1rem;
+      }
+
+      #summary p,
+      #recommendation p {
+        line-height: 1.8;
+        color: #374151;
+        font-size: 1rem;
+      }
+
+      ul {
+        list-style-position: inside;
+        padding-left: 1.5rem;
+      }
+
+      ul li {
+        margin-bottom: 0.75rem;
+        color: #374151;
+        line-height: 1.6;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+      }
+
+      thead {
+        background-color: #f3f4f6;
+        border-bottom: 2px solid #d1d5db;
+      }
+
+      th {
+        padding: 0.75rem;
+        text-align: left;
+        font-weight: 600;
+        color: #1f2937;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      td {
+        padding: 0.75rem;
+        border-bottom: 1px solid #e5e7eb;
+        color: #374151;
+      }
+
+      tbody tr:hover {
+        background-color: #f9fafb;
+      }
+
+      footer {
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid #e5e7eb;
+        font-size: 0.875rem;
+        color: #6b7280;
+        text-align: center;
+      }
+
+      .no-data {
+        color: #9ca3af;
+        font-style: italic;
+      }
+    </style>
+  </head>
+  <body>
+    <article>
+      <header>
+        <h1>{{ title }}</h1>
+        <div class="report-meta">Analyst: {{ company_info.analyst }} | Sector: {{ company_info.sector }}</div>
+      </header>
+
+      <section id="company-info">
+        <h2>Company Information</h2>
+        <dl>
+          <dt>Company Name</dt>
+          <dd>{{ company_info.name }}</dd>
+
+          <dt>Ticker</dt>
+          <dd>{{ company_info.ticker }}</dd>
+
+          <dt>Sector</dt>
+          <dd>{{ company_info.sector }}</dd>
+
+          <dt>Analyst</dt>
+          <dd>{{ company_info.analyst }}</dd>
+        </dl>
+      </section>
+
+      <section id="summary">
+        <h2>Executive Summary</h2>
+        <p>{{ executive_summary }}</p>
+      </section>
+
+      <section id="key-points">
+        <h2>Key Points</h2>
+        {% if key_points %}
+          <ul>
+            {% for point in key_points %}
+              <li>{{ point }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="no-data">No key points available.</p>
+        {% endif %}
+      </section>
+
+      <section id="risks">
+        <h2>Risks</h2>
+        {% if risks %}
+          <ul>
+            {% for risk in risks %}
+              <li>{{ risk }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <p class="no-data">No risks identified.</p>
+        {% endif %}
+      </section>
+
+      {% if metrics %}
+        <section id="metrics">
+          <h2>Key Metrics</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for metric in metrics %}
+                <tr>
+                  <td>{{ metric.name }}</td>
+                  <td>{{ metric.value }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </section>
+      {% endif %}
+
+      <section id="recommendation">
+        <h2>Recommendation</h2>
+        <p>{{ recommendation }}</p>
+      </section>
+
+      <footer>
+        Report generated: {{ generated_timestamp }}
+      </footer>
+    </article>
+  </body>
+</html>
